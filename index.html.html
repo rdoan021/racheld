@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rachel Doan | Rutgers Accounting</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --shell: #FFF8F7;
+            --blushing-petal: #FCE4E4;
+            --dusty-rose: #D89B9B;
+            --graphite: #333333;
+            --muted-mauve: #8E7C7C;
+            --white: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: var(--shell); color: var(--graphite); font-family: 'Inter', sans-serif; line-height: 1.6; }
+
+        header {
+            padding: 4rem 2rem 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 1.2s ease-in-out;
+        }
+
+        .profile-img {
+            width: 150px; height: 150px;
+            border-radius: 50%;
+            margin-bottom: 20px;
+            object-fit: cover;
+            border: 4px solid var(--white);
+            box-shadow: 0 10px 25px rgba(216, 155, 155, 0.2);
+        }
+
+        h1 { font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 600; margin-bottom: 0.5rem; }
+        .subtitle { font-size: 0.9rem; letter-spacing: 3px; text-transform: uppercase; color: var(--muted-mauve); margin-bottom: 1.5rem; }
+
+        .intro-text {
+            max-width: 600px;
+            text-align: center;
+            margin: 0 auto 3rem;
+            font-size: 1.1rem;
+            color: var(--graphite);
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+        }
+
+        /* The Game App Styling */
+        #game-container {
+            max-width: 600px;
+            margin: 0 auto 4rem;
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(216, 155, 155, 0.15);
+            border: 2px solid var(--blushing-petal);
+        }
+
+        .game-title { font-family: 'Cormorant Garamond', serif; color: var(--dusty-rose); font-size: 1.8rem; margin-bottom: 1rem; }
+        .balance-display { font-size: 2.5rem; font-weight: bold; color: var(--dusty-rose); margin: 0.5rem 0; }
+        .progress-bar-bg { background: var(--shell); height: 8px; border-radius: 10px; margin: 15px 0; overflow: hidden; }
+        #progress-fill { background: var(--dusty-rose); height: 100%; width: 0%; transition: 0.4s; }
+
+        .game-btn {
+            background: var(--shell);
+            border: 1px solid var(--dusty-rose);
+            color: var(--dusty-rose);
+            padding: 10px 18px;
+            margin: 5px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: 0.3s;
+        }
+        .game-btn:hover { background: var(--dusty-rose); color: var(--white); }
+
+        /* Resume Styling */
+        .resume-section { max-width: 1100px; margin: 0 auto 5rem; padding: 0 2rem; }
+        .section-title { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; color: var(--dusty-rose); margin-bottom: 2rem; text-align: center; font-style: italic; }
+        
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-gap: 20px;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(216, 155, 155, 0.1);
+            transition: 0.3s;
+        }
+
+        .card:hover { border-color: var(--dusty-rose); transform: translateY(-5px); }
+        .job-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+        .role { font-weight: 600; font-size: 1.1rem; color: var(--graphite); }
+        .company { color: var(--dusty-rose); font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; }
+        .date { font-size: 0.75rem; text-transform: uppercase; color: var(--muted-mauve); letter-spacing: 1px; }
+        
+        ul { list-style: none; margin-top: 10px; }
+        li { font-size: 0.85rem; margin-bottom: 8px; position: relative; padding-left: 15px; color: #555; }
+        li::before { content: "•"; color: var(--dusty-rose); position: absolute; left: 0; }
+
+        .download-footer { text-align: center; margin-top: 3rem; }
+        .btn-main { background: var(--dusty-rose); color: white; padding: 15px 30px; border-radius: 30px; text-decoration: none; display: inline-block; transition: 0.3s; font-size: 0.9rem; }
+        .btn-main:hover { opacity: 0.8; transform: scale(1.05); }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <header>
+        <img src="assets/picture.jpeg.jpg" alt="Rachel Doan" class="profile-img">
+        <h1>Rachel Doan</h1>
+        <p class="subtitle">Rutgers Business School • Accounting</p>
+        <p class="intro-text">
+            Current Accounting Clerk at the New Brunswick Parking Authority. 
+            Dedicated to financial precision, operational excellence, and empowering others through financial literacy.
+        </p>
+    </header>
+
+    <div id="game-container">
+        <p style="font-weight: 600; margin-bottom: 5px;">Test your financial literacy!</p>
+        <h3 class="game-title">Finance Quest 🌸</h3>
+        <div class="progress-bar-bg"><div id="progress-fill"></div></div>
+        <div class="balance-display" id="balance">$3,500</div>
+        <div id="game-body">
+            <p id="scenario-text" style="font-size: 0.95rem; margin-bottom: 20px;">Ready to manage a month of expenses?</p>
+            <div id="options">
+                <button class="game-btn" onclick="nextQuestion()">Start Simulation</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="resume-section">
+        <h2 class="section-title">Professional Background</h2>
+        
+        <div class="bento-grid">
+            <div class="card" style="grid-column: span 1;">
+                <p class="date">Education</p>
+                <p class="company">Rutgers Business School</p>
+                <p class="role">B.S. in Accounting</p>
+                <p style="font-size: 0.85rem; margin-top: 5px;">Expected May 2027 • New Brunswick, NJ</p>
+                <p style="font-size: 0.85rem; margin-top: 10px;"><strong>Skills:</strong> OSAS Software, Intermediate Microsoft Excel</p>
+            </div>
+
+            <div class="card" style="grid-column: span 1;">
+                <div class="job-header">
+                    <p class="company">NB Parking Authority</p>
+                    <p class="date">2026-Present</p>
+                </div>
+                <p class="role">Accounting Clerk</p>
+                <ul>
+                    <li>Record daily ticket and summons revenue</li>
+                    <li>Manage check deposits and AR accounts</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="job-header">
+                    <p class="company">Outback Steakhouse</p>
+                    <p class="date">2023-Present</p>
+                </div>
+                <p class="role">To-Go Specialist</p>
+                <ul>
+                    <li>Manage 50+ POS transactions during peak times</li>
+                    <li>Analyze customer concerns for 100% satisfaction</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="job-header">
+                    <p class="company">Panera Bread</p>
+                    <p class="date">2021-2023</p>
+                </div>
+                <p class="role">Team Lead & Cashier</p>
+                <ul>
+                    <li>Trained 30+ employees on accuracy</li>
+                    <li>Led teams of 3 to meet time expectations</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="download-footer">
+            <a href="assets/Resume (1).pdf" class="btn-main" download>Download Full Resume (PDF)</a>
+            <div style="margin-top: 20px;">
+                <a href="mailto:racheld5481@gmail.com" style="color: var(--dusty-rose); margin-right: 20px; text-decoration: none;">Email</a>
+                <a href="https://www.linkedin.com/in/rachel-doan-a591002b4" style="color: var(--dusty-rose); text-decoration: none;" target="_blank">LinkedIn</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let money = 3500;
+        let currentStep = 0;
+        const questions = [
+            { q: "Rent is due! Full payment or request a split?", options: [{t: "Pay Full (-$1200)", v: -1200}, {t: "Split (-$600)", v: -600}] },
+            { q: "Weekly grocery run. Name brand or generic?", options: [{t: "Generic (-$80)", v: -80}, {t: "Name Brand (-$140)", v: -140}] },
+            { q: "A friend wants to grab coffee at a cute cafe.", options: [{t: "Go (-$35)", v: -35}, {t: "Stay In ($0)", v: 0}] },
+            { q: "Subscription day! Keep the gym membership?", options: [{t: "Keep (-$50)", v: -50}, {t: "Cancel ($0)", v: 0}] },
+            { q: "Unexpected car repair needed.", options: [{t: "Fix It (-$300)", v: -300}] },
+            { q: "You worked a holiday shift! Bonus received.", options: [{t: "Claim (+$150)", v: 150}] },
+            { q: "Electricity bill is in. Higher than usual.", options: [{t: "Pay (-$130)", v: -130}] },
+            { q: "Buy professional attire for a Rutgers career fair?", options: [{t: "Buy (-$100)", v: -100}, {t: "Borrow ($0)", v: 0}] },
+            { q: "Phone bill is due.", options: [{t: "Pay (-$80)", v: -80}] },
+            { q: "Found a $20 bill in a textbook!", options: [{t: "Yay! (+$20)", v: 20}] },
+            { q: "Internet service renewal.", options: [{t: "Pay (-$70)", v: -70}] },
+            { q: "Eat out with coworkers or meal prep?", options: [{t: "Eat Out (-$40)", v: -40}, {t: "Prep ($0)", v: 0}] },
+            { q: "Gas for the commute.", options: [{t: "Fill Up (-$50)", v: -50}] },
+            { q: "Final weekend! Visit family or stay home?", options: [{t: "Visit (-$60)", v: -60}, {t: "Stay ($0)", v: 0}] },
+            { q: "End of month! Move remaining to savings?", options: [{t: "Yes! ($0)", v: 0}] }
+        ];
+
+        function nextQuestion() {
+            if (currentStep < questions.length) {
+                const q = questions[currentStep];
+                document.getElementById('scenario-text').innerText = q.q;
+                let btns = "";
+                q.options.forEach(opt => {
+                    btns += `<button class="game-btn" onclick="handleChoice(${opt.v})">${opt.t}</button>`;
+                });
+                document.getElementById('options').innerHTML = btns;
+                document.getElementById('progress-fill').style.width = ((currentStep/questions.length)*100) + "%";
+            } else {
+                document.getElementById('scenario-text').innerHTML = "<b>Month Complete!</b><br>Final Balance: $" + money.toLocaleString();
+                document.getElementById('options').innerHTML = '<button class="game-btn" onclick="location.reload()">Restart</button>';
+                document.getElementById('progress-fill').style.width = "100%";
+            }
+        }
+
+        function handleChoice(val) {
+            money += val;
+            document.getElementById('balance').innerText = "$" + money.toLocaleString();
+            currentStep++;
+            nextQuestion();
+        }
+    </script>
+</body>
+</html>
